@@ -1,264 +1,277 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday! 🎂</title>
-
+<meta name="theme-color" content="#24152f">
+<title>For Pritika ✨ | A Birthday Surprise</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+  --ink:#fff8fc;--muted:#f4ddea;--pink:#ff8fbd;--rose:#ff5f9e;
+  --plum:#28172f;--glass:rgba(255,255,255,.105);--line:rgba(255,255,255,.2);
+  --gold:#ffd78a;--shadow:0 24px 70px rgba(12,4,20,.32)
 }
-
-body {
-    min-height: 100vh;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3, #a18cd1);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow-x: hidden;
-    color: white;
-    text-align: center;
-}
-
-.container {
-    width: 90%;
-    max-width: 650px;
-    padding: 45px 25px;
-    background: rgba(255,255,255,0.17);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 25px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-    z-index: 2;
-    animation: appear 1.2s ease;
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-h1 {
-    font-size: clamp(2.2rem, 7vw, 4rem);
-    margin-bottom: 15px;
-    animation: glow 2s infinite alternate;
-}
-
-@keyframes glow {
-    from { text-shadow: 0 0 10px #fff; }
-    to { text-shadow: 0 0 25px #ffeb3b, 0 0 40px #fff; }
-}
-
-.subtitle {
-    font-size: 1.2rem;
-    margin-bottom: 25px;
-}
-
-.cake {
-    font-size: clamp(75px, 15vw, 110px);
-    margin: 20px 0;
-    animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-}
-
-.message {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    margin: 20px auto;
-    max-width: 480px;
-}
-
-button {
-    border: none;
-    padding: 14px 28px;
-    margin: 10px 5px;
-    border-radius: 30px;
-    background: white;
-    color: #e84393;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    transform: scale(1.08);
-    background: #ffe0ed;
-}
-
-.footer {
-    margin-top: 25px;
-    font-size: 14px;
-    opacity: 0.9;
-}
-
-/* Floating decorations */
-.decoration {
-    position: fixed;
-    bottom: -100px;
-    font-size: 30px;
-    animation: floatUp linear infinite;
-    pointer-events: none;
-    z-index: 1;
-}
-
-@keyframes floatUp {
-    to {
-        transform: translateY(-120vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-#confetti {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 5;
-}
-
-@media(max-width: 480px) {
-    .container {
-        padding: 35px 18px;
-    }
-
-    .subtitle { font-size: 1rem; }
-    .message { font-size: 1rem; }
-    button { padding: 12px 20px; }
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;
+ background:radial-gradient(ellipse at 15% 15%,#754568 0,transparent 38%),radial-gradient(ellipse at 85% 80%,#5b3978 0,transparent 42%),linear-gradient(135deg,#21152d,#3b1e3b 52%,#1d1c39);overflow-x:hidden}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floaty{position:absolute;bottom:-70px;opacity:.7;animation:rise linear forwards;filter:drop-shadow(0 0 10px rgba(255,255,255,.2))}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.topbar{position:fixed;z-index:10;top:14px;left:50%;transform:translateX(-50%);width:min(960px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(28,15,36,.58);backdrop-filter:blur(16px)}
+.brand{font-weight:800;letter-spacing:.04em;color:#ffe5f0;white-space:nowrap}
+.progress{display:flex;gap:6px;align-items:center}
+.progress button{width:8px;height:8px;padding:0;margin:0;border:0;border-radius:99px;background:#ffffff55;cursor:pointer;transition:.25s}
+.progress button.active{width:25px;background:var(--pink)}
+main{position:relative;z-index:1}
+.page{min-height:100svh;padding:112px 20px 70px;display:none;align-items:center;justify-content:center;animation:pageIn .65s ease both}
+.page.active{display:flex}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.panel{width:min(900px,100%);padding:clamp(26px,5vw,58px);text-align:center;border:1px solid var(--line);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.055));box-shadow:var(--shadow);backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.06),transparent 65%);pointer-events:none}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.76rem;color:#ffd5e7;font-weight:800}
+h1,h2,h3,p{position:relative}
+h1{font-size:clamp(2.7rem,8vw,5.7rem);line-height:1.02;margin:18px 0;color:#fff;text-shadow:0 0 28px #ff83bd88}
+h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:12px 0 18px}
+h3{margin:10px 0;font-size:1.15rem}
+p{color:var(--muted);line-height:1.8;font-size:1.05rem}
+.script{font-family:"Segoe Script","Brush Script MT",cursive;color:#ffd6e8;font-weight:600}
+.hero-heart{font-size:clamp(4rem,12vw,7rem);display:block;animation:heartbeat 1.8s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}}
+.cake{font-size:clamp(5rem,13vw,8rem);margin:12px 0;display:inline-block;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px;position:relative}
+.btn{border:1px solid transparent;border-radius:999px;padding:14px 24px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 10px 24px #13091d44}
+.btn:hover{transform:translateY(-3px) scale(1.025)}
+.primary{background:linear-gradient(135deg,#ffb1d0,#ff6fa8);color:#39182d}
+.secondary{background:rgba(255,255,255,.12);color:white;border-color:var(--line)}
+.gold{background:linear-gradient(135deg,#ffe6a8,#f4b95d);color:#3c2530}
+.small-note{font-size:.85rem;opacity:.8;margin-top:18px}
+.footer{margin-top:28px;font-size:.86rem;color:#f6d9e9}
+.photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.photo-card{background:#fff8f2;color:#4a3041;padding:9px 9px 14px;border-radius:8px;box-shadow:0 12px 28px #13091d55;transform:rotate(var(--tilt));transition:transform .25s;cursor:pointer;min-width:0}
+.photo-card:hover{transform:rotate(0) translateY(-7px) scale(1.035);z-index:2}
+.photo-frame{height:145px;border-radius:4px;overflow:hidden;background:linear-gradient(135deg,#f7bfd4,#b9a5d6);display:grid;place-items:center}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-placeholder{font-size:2rem;color:#fff;text-shadow:0 2px 8px #5b3155}
+.photo-caption{font-family:"Segoe UI",sans-serif;font-size:.82rem;font-weight:700;margin-top:10px;line-height:1.3}
+.photo-tip{font-size:.9rem;margin-top:16px}
+.memories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:25px}
+.memory{padding:20px 14px;border:1px solid var(--line);background:#ffffff0c;border-radius:18px;cursor:pointer;min-height:115px;transition:.25s}
+.memory:hover{transform:translateY(-5px);background:#ffffff19}
+.memory .hidden{display:none;color:#ffe3ef}
+.memory.open .hidden{display:block}
+.memory.open .prompt{display:none}
+.question{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:850;margin:22px auto;max-width:650px}
+.yesno{min-height:78px;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;position:relative}
+#noBtn{position:relative}
+.answer{min-height:35px;color:#ffe1ed;font-weight:700;margin-top:20px}
+.gift-wrap{font-size:7rem;cursor:pointer;display:inline-block;filter:drop-shadow(0 18px 18px #13091d66);transition:transform .3s}
+.gift-wrap:hover{transform:scale(1.08) rotate(-4deg)}
+.gift-message{display:none;margin:22px auto 0;max-width:600px;padding:22px;border-radius:20px;background:#ffffff12;border:1px solid var(--line);animation:pageIn .5s ease}
+.gift-message.show{display:block}
+.final-photo{width:min(260px,70%);aspect-ratio:1;object-fit:cover;border:9px solid #fff8f2;border-bottom-width:28px;box-shadow:0 18px 40px #13091d66;transform:rotate(-3deg);margin:22px auto}
+.toast{position:fixed;z-index:30;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff5fa;color:#49243c;padding:13px 20px;border-radius:999px;font-weight:800;box-shadow:var(--shadow);transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.navrow .btn{min-width:120px}
+@media(max-width:720px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-frame{height:130px}.memories{grid-template-columns:1fr 1fr}.topbar{top:8px}.brand{font-size:.82rem}.page{padding:95px 14px 45px}.panel{border-radius:24px}}
+@media(max-width:390px){.photo-grid{gap:9px}.photo-frame{height:110px}.memories{grid-template-columns:1fr}.btn{padding:12px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
+<div id="ambient" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
-<canvas id="confetti"></canvas>
+<header class="topbar">
+  <div class="brand">A LITTLE SURPRISE FOR PRITIKA 💗</div>
+  <nav class="progress" aria-label="Page navigation" id="progress"></nav>
+</header>
 
-<div class="container">
-    <h1>Happy Birthday! 🎉</h1>
-
-    <p class="subtitle">Today is all about YOU! 💖</p>
-
-    <div class="cake">🎂</div>
-
-    <div class="message">
-        Wishing you a day filled with endless happiness,
-        beautiful memories, laughter and love! ❤️
-        <br><br>
-        May all your dreams come true and may this new
-        year of your life bring you countless reasons
-        to smile. ✨
-        <br><br>
-        Keep shining and stay amazing! 🌸
+<main>
+  <section class="page active" id="welcome" aria-label="Welcome">
+    <div class="panel">
+      <div class="eyebrow">A little something made just for you</div>
+      <span class="hero-heart">💗</span>
+      <h1>Hey, Pritika!</h1>
+      <p class="script" style="font-size:clamp(1.4rem,4vw,2rem)">Ready for a little birthday magic?</p>
+      <p>Today is about celebrating you — your smile, your sparkle, and all the little things that make you wonderfully you.</p>
+      <div class="actions"><button class="btn primary" onclick="goTo('birthday')">Open your surprise ✨</button></div>
+      <div class="footer">Made with a whole lot of love ❤️</div>
     </div>
+  </section>
 
-    <button onclick="celebrate()">🎊 Celebrate!</button>
-    <button onclick="showSurprise()">💝 Surprise Me</button>
-
-    <div class="footer">
-        Made with ❤️ just for you!
+  <section class="page" id="birthday" aria-label="Birthday celebration">
+    <div class="panel">
+      <div class="eyebrow">Today is your day</div>
+      <h1>Happy Birthday,<br><span class="script">Pritika!</span> 🎉</h1>
+      <div class="cake" aria-label="Birthday cake">🎂</div>
+      <p>Wishing you a day filled with endless happiness, beautiful memories, laughter and love. May this new year bring you countless reasons to smile. Keep shining and stay amazing! 🌸</p>
+      <div class="actions">
+        <button class="btn gold" onclick="celebrate()">🎊 Celebrate!</button>
+        <button class="btn secondary" onclick="showSurprise()">💝 Surprise Me</button>
+      </div>
+      <div class="footer">A new page, a new little surprise…</div>
+      <div class="navrow"><button class="btn secondary" onclick="goTo('welcome')">← Back</button><button class="btn primary" onclick="goTo('memories')">See our memories →</button></div>
     </div>
-</div>
+  </section>
+
+  <section class="page" id="memories" aria-label="Photo memories">
+    <div class="panel">
+      <div class="eyebrow">Little moments, big memories</div>
+      <h2>Our Memory Lane 📸</h2>
+      <p>Every picture has a story. Add your favourite moments here and make this page your own little scrapbook.</p>
+      <div class="photo-grid" id="photoGrid"></div>
+      <p class="photo-tip">To add your photos, place them in a folder named <b>photos</b> beside this file and follow the photo guide included with the download.</p>
+      <div class="navrow"><button class="btn secondary" onclick="goTo('birthday')">← Back</button><button class="btn primary" onclick="goTo('question')">One question… →</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="question" aria-label="A little question">
+    <div class="panel">
+      <div class="eyebrow">Important question alert 🚨</div>
+      <span class="hero-heart">🥺</span>
+      <h2>One tiny question, Pritika…</h2>
+      <div class="question">Will you promise to keep smiling and being your wonderful self? 💕</div>
+      <div class="yesno">
+        <button class="btn primary" onclick="sayYes()">YES, of course! 💖</button>
+        <button class="btn secondary" id="noBtn" onmouseenter="moveNo()" ontouchstart="moveNo()" onclick="moveNo()">NO 🙈</button>
+      </div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+      <p class="small-note">Psst… the NO button is a little shy. Try catching it! 😄</p>
+      <div class="navrow"><button class="btn secondary" onclick="goTo('memories')">← Back</button><button class="btn primary" onclick="goTo('reasons')">Next surprise →</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="reasons" aria-label="Reasons you are special">
+    <div class="panel">
+      <div class="eyebrow">A few things worth celebrating</div>
+      <h2>Reasons you're special 💌</h2>
+      <p>Tap each card to reveal a little reminder.</p>
+      <div class="memories">
+        <div class="memory" onclick="this.classList.toggle('open')"><div class="prompt">🌷 Your smile</div><div class="hidden">It can make an ordinary day feel brighter.</div></div>
+        <div class="memory" onclick="this.classList.toggle('open')"><div class="prompt">✨ Your sparkle</div><div class="hidden">You have a way of making things feel special.</div></div>
+        <div class="memory" onclick="this.classList.toggle('open')"><div class="prompt">😂 Your laugh</div><div class="hidden">One of the loveliest sounds in the world.</div></div>
+        <div class="memory" onclick="this.classList.toggle('open')"><div class="prompt">💗 Your heart</div><div class="hidden">Your kindness is something to treasure.</div></div>
+        <div class="memory" onclick="this.classList.toggle('open')"><div class="prompt">🌈 Your energy</div><div class="hidden">You bring your own colour wherever you go.</div></div>
+        <div class="memory" onclick="this.classList.toggle('open')"><div class="prompt">🫶 Just you</div><div class="hidden">The best reason of all. You're simply you.</div></div>
+      </div>
+      <div class="navrow"><button class="btn secondary" onclick="goTo('question')">← Back</button><button class="btn primary" onclick="goTo('gift')">Find your gift →</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="gift" aria-label="Secret gift">
+    <div class="panel">
+      <div class="eyebrow">A little surprise is waiting</div>
+      <h2>Something just for you 🎁</h2>
+      <p>There’s a gift with your name on it. Tap to open!</p>
+      <div class="gift-wrap" role="button" tabindex="0" aria-label="Open the gift" onclick="openGift()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGift()}">🎁</div>
+      <div class="gift-message" id="giftMessage">
+        <h2 class="script">Surprise, Pritika! 💖</h2>
+        <p>You deserve all the happiness, love, laughter and beautiful things life has to offer. I hope this little surprise made you smile. Never forget how special you are. ✨</p>
+        <div style="font-size:2.5rem">🌸 💗 🌸</div>
+      </div>
+      <div class="navrow"><button class="btn secondary" onclick="goTo('reasons')">← Back</button><button class="btn primary" onclick="goTo('final')">One last thing →</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="final" aria-label="Final birthday message">
+    <div class="panel">
+      <div class="eyebrow">Before you go…</div>
+      <span class="hero-heart">❤️</span>
+      <h2 class="script">For you, Pritika</h2>
+      <p>Some people make ordinary days feel extraordinary just by being themselves. I hope your birthday is full of little moments that make you laugh, memories you want to keep, and reminders of how loved and appreciated you are.</p>
+      <p style="font-size:1.3rem;color:#fff">Happy Birthday once again! 🎂✨</p>
+      <div class="actions">
+        <button class="btn gold" onclick="celebrate()">Celebrate again 🎊</button>
+        <button class="btn primary" onclick="goTo('welcome')">Replay the surprise ↻</button>
+      </div>
+      <div class="footer">Made with ❤️, just for Pritika.</div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Floating balloons and hearts
-const decorations = ["🎈", "❤️", "✨", "🌸", "🎉"];
-
-function createDecoration() {
-    const el = document.createElement("div");
-    el.className = "decoration";
-    el.innerHTML = decorations[
-        Math.floor(Math.random() * decorations.length)
-    ];
-
-    el.style.left = Math.random() * 100 + "vw";
-    el.style.animationDuration = (5 + Math.random() * 6) + "s";
-
-    document.body.appendChild(el);
-
-    setTimeout(() => el.remove(), 11000);
-}
-
-setInterval(createDecoration, 500);
-
-
-// Confetti animation
-const canvas = document.getElementById("confetti");
-const ctx = canvas.getContext("2d");
-
-let pieces = [];
-
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
-
-function celebrate() {
-    const colors = [
-        "#ffeb3b", "#ff4081", "#00e5ff",
-        "#ffffff", "#76ff03", "#ff9100"
-    ];
-
-    for (let i = 0; i < 180; i++) {
-        pieces.push({
-            x: Math.random() * canvas.width,
-            y: -20 - Math.random() * canvas.height,
-            size: Math.random() * 8 + 4,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            speed: Math.random() * 4 + 2,
-            drift: Math.random() * 4 - 2,
-            rotation: Math.random() * 360
-        });
-    }
-}
-
-function animateConfetti() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    pieces.forEach((p) => {
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rotation * Math.PI / 180);
-
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
-
-        ctx.restore();
-
-        p.y += p.speed;
-        p.x += p.drift;
-        p.rotation += 4;
-    });
-
-    pieces = pieces.filter(p => p.y < canvas.height + 20);
-
-    requestAnimationFrame(animateConfetti);
-}
-
-animateConfetti();
-
-function showSurprise() {
-    alert("🎉 You are special! Never stop smiling! ❤️");
-    celebrate();
-}
-
-// Initial celebration
-window.addEventListener("load", () => {
-    celebrate();
+const pageIds=['welcome','birthday','memories','question','reasons','gift','final'];
+const pageNames=['Welcome','Birthday','Memories','Question','Reasons','Gift','Final'];
+let currentPage=0;
+const progress=document.getElementById('progress');
+pageIds.forEach((id,i)=>{
+  const dot=document.createElement('button');
+  dot.type='button';dot.title=pageNames[i];dot.setAttribute('aria-label','Go to '+pageNames[i]);
+  dot.addEventListener('click',()=>goTo(id));progress.appendChild(dot);
 });
-</script>
+function goTo(id){
+  const index=pageIds.indexOf(id);if(index<0)return;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');currentPage=index;
+  [...progress.children].forEach((d,i)=>{d.classList.toggle('active',i===index);d.setAttribute('aria-current',i===index?'step':'false')});
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='birthday'&& !window.didFirstBirthday){window.didFirstBirthday=true;celebrate();}
+}
+[...progress.children][0].classList.add('active');
 
+// Keep the original Celebrate action, upgraded with a confetti burst.
+const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');let pieces=[];
+function resizeCanvas(){canvas.width=window.innerWidth*devicePixelRatio;canvas.height=window.innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+window.addEventListener('resize',resizeCanvas);resizeCanvas();
+function celebrate(){
+  const colors=['#ffeb3b','#ff4081','#00e5ff','#ffffff','#ffd18a','#c6ff9e'];
+  for(let i=0;i<170;i++)pieces.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight,size:Math.random()*7+3,color:colors[Math.floor(Math.random()*colors.length)],speed:Math.random()*3+2,drift:Math.random()*3-1.5,rotation:Math.random()*6.28});
+}
+function animateConfetti(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  pieces.forEach(p=>{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);ctx.restore();p.y+=p.speed;p.x+=p.drift;p.rotation+=.06});
+  pieces=pieces.filter(p=>p.y<innerHeight+20);requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+// Original Surprise Me action now reveals a friendly surprise message and celebration.
+function showSurprise(){toast('Pritika, you are so special. Never stop smiling! ❤️');celebrate();}
+function sayYes(){document.getElementById('answer').textContent='Yay! That’s the answer I was hoping for! Keep shining, Pritika! 💗';celebrate();document.getElementById('noBtn').style.display='none'}
+function moveNo(){
+  const btn=document.getElementById('noBtn');const area=btn.parentElement.getBoundingClientRect();
+  const maxX=Math.max(0,Math.min(130,area.width/2-55));const maxY=18;
+  btn.style.transform=`translate(${(Math.random()-.5)*2*maxX}px,${(Math.random()-.5)*2*maxY}px)`;
+  toast('Hehe… try the YES button! 🙈');
+}
+function openGift(){document.getElementById('giftMessage').classList.add('show');celebrate();toast('A little happiness, just for you! 💝')}
+
+// 12 photo slots. Add files in /photos and use these exact filenames.
+// Change captions below to match your memories.
+const photoCaptions=[
+ 'A favourite moment 💗','That beautiful smile 🌸','A day to remember ✨','Little happy things 🫶',
+ 'Making memories 📸','A special moment 💕','Too cute! 🌷','One for the scrapbook 💌',
+ 'The good times 😂','A memory to keep 🌈','Always this lovely 💖','More moments together ⭐'
+];
+const grid=document.getElementById('photoGrid');
+photoCaptions.forEach((caption,i)=>{
+  const num=String(i+1).padStart(2,'0'),src=`photos/photo-${num}.jpg`;
+  const card=document.createElement('div');card.className='photo-card';card.style.setProperty('--tilt',`${(i%2===0?-1:1)*(2+(i%3))}deg`);
+  const frame=document.createElement('div');frame.className='photo-frame';
+  const img=document.createElement('img');img.src=src;img.alt=caption;img.loading='lazy';
+  const placeholder=document.createElement('div');placeholder.className='photo-placeholder';placeholder.textContent='📷';
+  img.onerror=()=>{img.remove();frame.appendChild(placeholder)};
+  frame.appendChild(img);
+  const label=document.createElement('div');label.className='photo-caption';label.textContent=caption;
+  card.append(frame,label);
+  card.addEventListener('click',()=>{if(img.isConnected&&img.complete&&img.naturalWidth){const overlay=document.createElement('div');overlay.style='position:fixed;inset:0;z-index:40;background:#100a18eF;display:grid;place-items:center;padding:24px;cursor:zoom-out';const big=document.createElement('img');big.src=src;big.alt=caption;big.style='max-width:95vw;max-height:85vh;object-fit:contain;border:8px solid white;border-radius:8px';overlay.append(big);overlay.onclick=()=>overlay.remove();document.body.append(overlay)}else toast('Add your photo as '+`photo-${num}.jpg`+' in the photos folder 📸')});
+  grid.append(card);
+});
+
+// Gentle floating decorations, adapted from the original page.
+const decorations=['🎈','❤️','✨','🌸','🎉'];
+function createDecoration(){
+  const el=document.createElement('span');el.className='floaty';el.textContent=decorations[Math.floor(Math.random()*decorations.length)];
+  el.style.left=Math.random()*100+'vw';el.style.fontSize=(18+Math.random()*18)+'px';el.style.animationDuration=(8+Math.random()*7)+'s';
+  document.getElementById('ambient').append(el);setTimeout(()=>el.remove(),16000);
+}
+setInterval(createDecoration,950);
+</script>
 </body>
 </html>
